@@ -24,7 +24,7 @@ case " ${ID:-} ${ID_LIKE:-} " in
 esac
 
 # Ensure all required host commands are available.
-for tool in apt-get git make uv; do
+for tool in apt-get git make uv shellcheck; do
 
     # command -v checks whether a command can be located.
     # Suppress its output because we only need its exit status.

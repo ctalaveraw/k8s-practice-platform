@@ -43,10 +43,13 @@ if [ ! -e .venv ]; then
 
 else
 
-    # Verify that the existing environment is valid.
-    [ -f .venv/pyvenv.cfg ] &&
-        [ -x .venv/bin/python ] ||
-        die "Existing virtual environment is invalid."
+    # Verify the existing environment has virtual environment metadata.
+    [ -f .venv/pyvenv.cfg ] ||
+      die "Virtual environment configuration is missing."
+
+    # Verify the existing environment has an executable Python interpreter.
+    [ -x .venv/bin/python ] ||
+      die "Virtual environment Python interpreter is invalid."
 
     # Identify the base installation of the managed interpreter.
     managed_base=$("$python_path" -c \

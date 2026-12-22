@@ -3,7 +3,7 @@
 Host must meet the following conditions for bootstrap:
 
 - OS is Debian or Ubuntu-based
-- `git`, `make` and `uv` are installed
+- `git`, `make`, `uv` and `shellcheck` are installed
 
 ## Verify compatibility
 
