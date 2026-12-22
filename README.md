@@ -17,6 +17,7 @@ make check      # Run all verification checks
 
 ## Documentation
 
-[Project Design](docs/DESIGN.md)
-[Tooling](docs/TOOLING.md)
-[Runtime Prerequisites](docs/PREREQUISITES.md)
+- [Project Design](docs/DESIGN.md)
+- [Tooling](docs/TOOLING.md)
+- [Runtime Prerequisites](docs/PREREQUISITES.md)
+
