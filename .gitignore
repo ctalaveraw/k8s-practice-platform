@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+
+# Ansible
+.ansible/
+
+# OpenTofu
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+
+# Generated runtime files
+.runtime/
+secrets/
+
+# Virtual machine images
+*.qcow2
+*.raw
