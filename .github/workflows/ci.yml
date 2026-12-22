@@ -1,0 +1,62 @@
+# Display name of the workflow in GitHub Actions.
+name: CI
+
+# Define which Git events trigger the workflow.
+on:
+  # Run when a pull request targets main.
+  pull_request:
+    branches:
+      - main
+
+  # Verify main after changes are merged.
+  push:
+    branches:
+      - main
+
+# Allow the workflow read-only access to repository contents.
+permissions:
+  contents: read
+
+# Define the jobs belonging to this workflow.
+jobs:
+  # Unique identifier of the verification job.
+  project-checks:
+    # Display name used for branch protection checks.
+    name: project-checks
+
+    # Use a GitHub-hosted Ubuntu 24.04 environment.
+    runs-on: ubuntu-24.04
+
+    # Stop the job if execution exceeds 15 minutes.
+    timeout-minutes: 15
+
+    # Execute the following steps sequentially.
+    steps:
+      # Checkout the repository onto the runner.
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Do not retain Git authentication after checkout.
+          persist-credentials: false
+
+      # Install native dependencies using the project installer.
+      - name: Install host dependencies
+        run: sh scripts/preflight/install-prerequisites.sh
+
+      # Install uv using the official Astral action.
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          # Match the uv version tested on the development host.
+          version: "0.13.9"
+
+          # Start without a dependency cache on every CI run.
+          enable-cache: false
+
+      # Initialize and verify the project-local runtime.
+      - name: Bootstrap developer environment
+        run: make bootstrap VERBOSE=1
+
+      # Execute syntax validation, linting and tests.
+      - name: Run project checks
+        run: make check
