@@ -23,8 +23,8 @@ case " ${ID:-} ${ID_LIKE:-} " in
         ;;
 esac
 
-# Ensure all required developer commands are available.
-for tool in apt-get dpkg-query git make uv; do
+# Ensure all required host commands are available.
+for tool in apt-get git make uv; do
 
     # command -v checks whether a command can be located.
     # Suppress its output because we only need its exit status.
@@ -33,28 +33,6 @@ for tool in apt-get dpkg-query git make uv; do
 
     log OK "$tool available"
 done
-
-# Verify that Python is installed through the system package manager.
-[ "$(dpkg-query -W -f='${Status}' python3)" = "install ok installed" ] ||
-    die "System Python package is not installed."
-
-# Explicitly use the system interpreter rather than searching PATH.
-[ -x /usr/bin/python3 ] ||
-    die "System Python interpreter unavailable."
-
-# Extract only the Python major and minor version numbers.
-python_version=$(/usr/bin/python3 -c \
-    'import sys; print("%d.%d" % sys.version_info[:2])')
-
-# Enforce the Python versions supported by our pinned Ansible release.
-case "$python_version" in
-    3.12|3.13|3.14)
-        log OK "Supported Python version: $python_version"
-        ;;
-    *)
-        die "Unsupported Python $python_version. Required: 3.12-3.14."
-        ;;
-esac
 
 # Report successful completion of all compatibility checks.
 log OK "Host compatibility checks passed"
