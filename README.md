@@ -1,6 +1,11 @@
 # K8s Practice Platform
 This lab is meant for easy, disposable deployment of VMs for practicing K8s easily
 
+## System Requirements
+Host must meet the following conditions:
+- Debian-based
+- Supports native installation of Python version >= `3.12`
+
 ## Tooling
 Stack used for project deployment:
 
