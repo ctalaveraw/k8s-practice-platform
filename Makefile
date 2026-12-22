@@ -5,13 +5,14 @@
 export VERBOSE ?= 0
 
 # These targets represent actions instead of files for a build.
-.PHONY: help preflight bootstrap validate lint test check
+.PHONY: help
 
 # Display available project operations.
 help:
 	@printf '\nUsage: make <target>\n\n'
 	@printf '  %-30s %s\n' \
 		'help'      'Display available targets' \
+		'prerequisites' 'Install native host dependencies' \
 		'preflight' 'Verify host compatibility' \
 		'bootstrap' 'Prepare developer environment' \
 		'validate'  'Validate shell syntax' \
@@ -20,26 +21,36 @@ help:
 		'check'     'Run all verification checks'
 	@printf '\n'
 
+# Install native dependencies using the system package manager.
+.PHONY: prerequisites
+prerequisites:
+	@sh scripts/preflight/install-prerequisites.sh
+
 # Verify host prerequisites without changing the system.
+.PHONY: preflight
 preflight:
 	@sh scripts/preflight/check-host.sh
 
 # Initialize the project-local Python and Ansible runtime.
+.PHONY: bootstrap
 bootstrap: 
 	@sh scripts/preflight/bootstrap.sh
 
 # Check shell syntax without executing the scripts.
+.PHONY: validate
 validate:
 	@sh scripts/validate.sh
 
 # Run static analysis against our POSIX shell scripts.
+.PHONY: lint
 lint:
 	@shellcheck -x -s sh scripts/*.sh scripts/lib/*.sh scripts/preflight/*.sh tests/*.sh
 
 # Run the existing shell helper tests.
+.PHONY: test
 test:
 	@sh tests/test-common.sh
 
 # Run the independent verification targets.
+.PHONY: check
 check: validate lint test
-

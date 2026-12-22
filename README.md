@@ -6,6 +6,7 @@ This lab is meant for easy, disposable deployment of VMs for practicing K8s easi
 
 ```bash
 make            # Display available targets
+make prerequisites  # Install native host dependencies
 make preflight  # Verify host compatibility
 make bootstrap  # Initialize developer environment
 make validate   # Validate shell syntax
