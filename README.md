@@ -20,5 +20,5 @@ Stack for Kubernetes cluster:
 | :--- | :--- |
 | Kustomize | Kubernetes manifest generation |
 | `kubeadm` | Kubernetes cluster bootstrap |
-| `containerd | Kubernetes cluster container runtime |
+| `containerd` | Kubernetes cluster container runtime |
 
