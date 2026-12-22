@@ -11,5 +11,5 @@ Host must meet the following conditions for bootstrap:
 Host compatibility can be verified from the project root:
 
 ```bash
-sh scripts/check-host.sh
+sh scripts/preflight/check-host.sh
 ```
