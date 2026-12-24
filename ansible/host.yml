@@ -1,0 +1,21 @@
+---
+# Configure tooling on the local workstation.
+- name: Configure development host
+  hosts: localhost
+
+  # Execute locally instead of connecting over SSH.
+  connection: local
+
+  # System information is not needed for this playbook.
+  gather_facts: false
+
+  # Package installation requires administrative privileges.
+  become: true
+
+  vars:
+    # Use the native interpreter for APT system integration.
+    ansible_python_interpreter: /usr/bin/python3
+
+  roles:
+    # Install the OpenTofu infrastructure tooling.
+    - opentofu

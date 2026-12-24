@@ -1,0 +1,62 @@
+---
+# Ensure a directory exists for repository-specific signing keys.
+- name: Ensure APT keyring directory exists
+  ansible.builtin.file:
+    path: /etc/apt/keyrings
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+# Download the official OpenTofu repository signing keys.
+- name: Download OpenTofu signing keys
+  ansible.builtin.get_url:
+    url: "{{ item.url }}"
+    dest: "{{ item.dest }}"
+    owner: root
+    group: root
+    mode: "0644"
+  loop:
+    - url: https://get.opentofu.org/opentofu.gpg
+      dest: /etc/apt/keyrings/opentofu.gpg
+
+    - url: https://packages.opentofu.org/opentofu/tofu/gpgkey
+      dest: /etc/apt/keyrings/opentofu-repo.asc
+
+# Register the official OpenTofu package repository.
+# Restrict its signing keys to this repository.
+- name: Configure OpenTofu APT repository
+  ansible.builtin.copy:
+    dest: /etc/apt/sources.list.d/opentofu.sources
+    owner: root
+    group: root
+    mode: "0644"
+    content: |
+      Types: deb
+      URIs: https://packages.opentofu.org/opentofu/tofu/any/
+      Suites: any
+      Components: main
+      Signed-By: /etc/apt/keyrings/opentofu.gpg /etc/apt/keyrings/opentofu-repo.asc
+
+# Refresh package metadata and install the tested version.
+- name: Install OpenTofu
+  ansible.builtin.apt:
+    name: "tofu={{ opentofu_version_pin }}"
+    state: present
+    update_cache: true
+    fail_on_autoremove: true
+    allow_downgrade: false
+
+# Verify the installed executable and capture its version.
+- name: Verify OpenTofu installation
+  ansible.builtin.command:
+    argv:
+      - tofu
+      - version
+  register: opentofu_installed
+  changed_when: false
+
+# Display the installed version.
+- name: Display OpenTofu version
+  ansible.builtin.debug:
+    var: opentofu_installed.stdout_lines
