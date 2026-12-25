@@ -13,3 +13,15 @@ ssh_pwauth: false
 
 # Disable direct root login.
 disable_root: true
+
+# Configure the guest kernel to output to both consoles.
+write_files:
+  - path: /etc/default/grub.d/99-lab-serial.cfg
+    permissions: "0644"
+    content: |
+      GRUB_CMDLINE_LINUX="$GRUB_CMDLINE_LINUX console=tty0 console=ttyS0,115200n8"
+
+# Configure the bootloader and enable a serial login terminal.
+runcmd:
+  - [update-grub]
+  - [systemctl, enable, --now, serial-getty@ttyS0.service]

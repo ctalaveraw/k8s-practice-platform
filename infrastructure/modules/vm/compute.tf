@@ -103,5 +103,26 @@ resource "libvirt_domain" "vm" {
         }
       }
     ]
+
+    # Provide a pseudo-terminal-backed serial port.
+    serials = [
+      {
+        # Present the first serial port to the guest.
+        target = {
+          port = 0
+        }
+      }
+    ]
+
+    # Expose the serial port as a libvirt console.
+    consoles = [
+      {
+        # Connect the console to the first serial port.
+        target = {
+          type = "serial"
+          port = 0
+        }
+      }
+    ]
   }
 }
