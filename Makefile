@@ -14,6 +14,7 @@ help:
 		'help'      'Display available targets' \
 		'prerequisites' 'Install native host dependencies' \
 		'preflight' 'Verify host compatibility' \
+		'credentials' 'Prepare lab SSH credentials' \
 		'bootstrap' 'Prepare developer environment' \
 		'validate'  'Validate shell syntax' \
 		'lint'      'Run ShellCheck' \
@@ -30,6 +31,11 @@ prerequisites:
 .PHONY: preflight
 preflight:
 	@sh scripts/preflight/check-host.sh
+
+# Prepare persistent SSH credentials for the lab.
+.PHONY: credentials
+credentials:
+	@sh scripts/prepare-credentials.sh
 
 # Initialize the project-local Python and Ansible runtime.
 .PHONY: bootstrap
