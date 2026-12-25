@@ -1,0 +1,15 @@
+#cloud-config
+
+# Retain the default user defined by the Ubuntu cloud image.
+users:
+  - default
+
+# Authorize the operator's SSH public key.
+ssh_authorized_keys:
+  - ${jsonencode(ssh_public_key)}
+
+# Disable password-based SSH authentication.
+ssh_pwauth: false
+
+# Disable direct root login.
+disable_root: true
