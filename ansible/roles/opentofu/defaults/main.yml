@@ -1,0 +1,3 @@
+---
+# OpenTofu version previously tested by our project.
+opentofu_version_pin: "1.13.12"

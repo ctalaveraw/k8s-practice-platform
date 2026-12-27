@@ -2,6 +2,23 @@
 
 This lab is meant for easy, disposable deployment of VMs for practicing K8s easily
 
+## Getting Started
+
+Initialize a new development workstation:
+
+```bash
+sudo -v
+sh scripts/init.sh
+export PATH="$PATH:$HOME/.local/bin"
+```
+
+Verify the development environment:
+
+```bash
+make preflight
+make check
+```
+
 ## Usage
 
 ```bash

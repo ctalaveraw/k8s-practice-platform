@@ -19,7 +19,13 @@ run "Refresh package index" \
 
 # Install project-required native packages.
 run "Install native prerequisites" \
-    as_root apt-get install -y git make shellcheck
+    as_root apt-get install -y \
+        git \
+        make \
+        shellcheck \
+        curl \
+        ca-certificates \
+        python3-apt
 
 # Report successful prerequisite installation.
 log OK "Native prerequisites installed"
