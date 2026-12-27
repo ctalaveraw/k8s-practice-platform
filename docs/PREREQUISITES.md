@@ -20,7 +20,6 @@ make prerequisites
 ```
 
 *Note: Installation requires root privileges.*
-`uv` must be installed separately.
 
 ## Verify compatibility
 
