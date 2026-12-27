@@ -16,6 +16,7 @@ help:
 		'preflight' 'Verify host compatibility' \
 		'credentials' 'Prepare lab SSH credentials' \
 		'bootstrap' 'Prepare developer environment' \
+		'image' 'Download and verify the pinned Ubuntu image' \
 		'validate'  'Validate shell syntax' \
 		'lint'      'Run ShellCheck' \
 		'test'      'Run shell helper tests' \
@@ -41,6 +42,11 @@ credentials:
 .PHONY: bootstrap
 bootstrap: 
 	@sh scripts/preflight/bootstrap.sh
+
+# Download and verify the pinned Ubuntu cloud image.
+.PHONY: image
+image:
+	@sh scripts/prepare-image.sh
 
 # Check shell syntax without executing the scripts.
 .PHONY: validate

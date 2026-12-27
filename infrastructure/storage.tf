@@ -6,8 +6,10 @@ locals {
     "${path.module}/../.runtime/ubuntu-24.04-server-cloudimg-amd64.img"
   )
 
-  # Expected SHA-256 checksum of the pinned Ubuntu cloud image.
-  image_sha256 = "ce8aacfc51dca2628edf87901336f21d0443bb9961d8523e727f33d76c2c77e2"
+  # Read the expected SHA-256 checksum from the shared image pin.
+  image_sha256 = trimspace(
+    file("${path.module}/images/ubuntu-24.04-amd64.sha256")
+  )
 }
 
 # Import the Ubuntu cloud image into the existing storage pool.
