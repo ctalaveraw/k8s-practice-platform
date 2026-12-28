@@ -30,6 +30,10 @@ make validate   # Validate shell syntax
 make lint       # Run ShellCheck
 make test       # Run shell helper tests
 make check      # Run all verification checks
+make hypervisor-init      # Configure persistent hypervisor resources
+make hypervisor-preflight # Verify hypervisor resources
+make credentials          # Prepare lab SSH credentials
+make image                # Download and verify the pinned cloud image
 ```
 
 ## Documentation

@@ -1,0 +1,26 @@
+---
+# Ensure or verify the named directory-backed storage pool.
+- name: "{{ platform_operation }} platform storage"
+  ansible.builtin.command:
+    argv:
+      # Use the native host Python interpreter.
+      - /usr/bin/python3
+
+      # Locate the repository-owned infrastructure helper.
+      - "{{ playbook_dir }}/../scripts/libvirt-platform.py"
+
+      # Pass the requested lifecycle operation.
+      - "{{ platform_operation }}"
+
+      # Select the libvirt storage pool resource type.
+      - pool
+
+      # Pass the shared resource name and host directory.
+      - "{{ storage_pool_name }}"
+      - "{{ storage_pool_path }}"
+
+  # Capture the helper's result for change reporting.
+  register: storage_result
+
+  # Only report a change if the helper made a modification.
+  changed_when: "'CHANGED' in storage_result.stdout_lines"

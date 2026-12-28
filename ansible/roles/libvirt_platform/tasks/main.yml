@@ -1,0 +1,25 @@
+---
+# Ensure the persistent platform storage pool exists.
+- name: Configure platform storage
+  ansible.builtin.import_tasks: storage.yml
+  become: true
+  vars:
+    platform_operation: ensure
+  tags:
+    - configure
+
+# Ensure the persistent platform virtual network exists.
+- name: Configure platform networking
+  ansible.builtin.import_tasks: network.yml
+  become: true
+  vars:
+    platform_operation: ensure
+  tags:
+    - configure
+
+# Verify infrastructure access as the invoking operator.
+- name: Verify hypervisor readiness
+  ansible.builtin.import_tasks: verify.yml
+  become: false
+  tags:
+    - verify

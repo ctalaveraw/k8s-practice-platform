@@ -15,9 +15,11 @@ locals {
 # Import the Ubuntu cloud image into the existing storage pool.
 resource "libvirt_volume" "ubuntu_base" {
 
-  # Define the base volume name and destination storage pool.
+  # Define the name of the shared base image volume.
   name = "k8s-lab-ubuntu-base.qcow2"
-  pool = "default"
+
+  # Store the volume in the platform's dedicated storage pool.
+  pool = var.storage_pool_name
 
   # Declare the base image format.
   target = {

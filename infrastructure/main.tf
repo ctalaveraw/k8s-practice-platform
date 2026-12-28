@@ -14,9 +14,9 @@ module "vm" {
   # Set the writable disk capacity in GiB.
   disk_gib = 20
 
-  # Use existing hypervisor storage and networking.
-  pool_name    = "default"
-  network_name = "default"
+  # Consume the selected host-provided storage and network resources.
+  pool_name    = var.storage_pool_name
+  network_name = var.network_name
 
   # Pass the resolved path of the shared base image.
   base_image_path = libvirt_volume.ubuntu_base.path
