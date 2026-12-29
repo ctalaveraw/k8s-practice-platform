@@ -34,6 +34,18 @@ variable "network_name" {
   type        = string
 }
 
+# Define the static IPv4 address assigned to the guest.
+variable "network_address" {
+  description = "Guest IPv4 address in CIDR notation"
+  type        = string
+}
+
+# Define the guest's default gateway.
+variable "network_gateway" {
+  description = "IPv4 gateway of the guest network"
+  type        = string
+}
+
 # Identify the shared backing image.
 variable "base_image_path" {
   description = "Absolute path of the managed base image"

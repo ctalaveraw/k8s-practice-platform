@@ -5,9 +5,6 @@ storage_pool_path: /var/lib/libvirt/k8s-practice-platform
 # Define the dedicated virtual network bridge.
 network_bridge: virbr-k8s
 
-# Define the virtual network gateway.
-network_gateway: 192.168.150.1
-
 # Define the network's IPv4 subnet mask.
 network_netmask: 255.255.255.0
 

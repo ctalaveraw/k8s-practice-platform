@@ -30,3 +30,13 @@ variable "network_name" {
   # Require the network name to be supplied as a string.
   type = string
 }
+
+# Identify the gateway of the shared virtual network.
+variable "network_gateway" {
+
+  # Describe the gateway consumed by guest network configuration.
+  description = "IPv4 gateway of the platform virtual network"
+
+  # Require the gateway to be supplied as a string.
+  type = string
+}

@@ -21,6 +21,10 @@ module "vm" {
   pool_name    = var.storage_pool_name
   network_name = var.network_name
 
+  # Pass the declared node address and shared network gateway.
+  network_address = each.value.network_address
+  network_gateway = var.network_gateway
+
   # Reuse the shared Ubuntu base image for every virtual machine.
   base_image_path = libvirt_volume.ubuntu_base.path
 

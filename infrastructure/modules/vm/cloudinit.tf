@@ -4,6 +4,15 @@ resource "libvirt_cloudinit_disk" "init" {
   # Assign a name to the generated configuration disk.
   name = "${var.name}-init"
 
+  # Render the guest network configuration from the YAML template.
+  network_config = templatefile(
+    "${path.module}/templates/network-config.yaml.tftpl",
+    {
+      network_address = var.network_address
+      network_gateway = var.network_gateway
+    }
+  )
+
   # Render instance metadata from the native YAML template.
   meta_data = templatefile(
     "${path.module}/templates/meta-data.yaml.tftpl",

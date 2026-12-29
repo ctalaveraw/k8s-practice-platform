@@ -1,0 +1,25 @@
+# Use cloud-init network configuration version 2.
+version: 2
+
+# Configure the guest's Ethernet interfaces.
+ethernets:
+
+  # Configure the existing virtual network interface.
+  enp1s0:
+
+    # Disable dynamic IPv4 address assignment.
+    dhcp4: false
+
+    # Assign the declared static address and subnet prefix.
+    addresses:
+      - ${jsonencode(network_address)}
+
+    # Route external traffic through the virtual network gateway.
+    routes:
+      - to: default
+        via: ${jsonencode(network_gateway)}
+
+    # Use the libvirt network's DNS forwarder.
+    nameservers:
+      addresses:
+        - ${jsonencode(network_gateway)}
