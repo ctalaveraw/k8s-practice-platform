@@ -1,0 +1,18 @@
+---
+# Configure persistent infrastructure on the local hypervisor.
+- name: Configure hypervisor platform
+  hosts: localhost
+
+  # Execute locally without requiring an SSH connection.
+  connection: local
+
+  # Host facts are not required for these operations.
+  gather_facts: false
+
+  # Use the native interpreter for host administration.
+  vars:
+    ansible_python_interpreter: /usr/bin/python3
+
+  # Delegate configuration to the platform role.
+  roles:
+    - libvirt_platform

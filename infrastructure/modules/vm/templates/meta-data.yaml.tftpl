@@ -1,0 +1,5 @@
+# Identify this instance to cloud-init.
+instance-id: ${jsonencode(name)}
+
+# Assign the guest hostname.
+local-hostname: ${jsonencode(name)}

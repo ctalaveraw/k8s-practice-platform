@@ -1,0 +1,68 @@
+---
+# Ensure or verify the named directory-backed storage pool.
+- name: "{{ platform_operation }} platform storage"
+  ansible.builtin.command:
+    argv:
+      # Use the native host Python interpreter.
+      - /usr/bin/python3
+
+      # Locate the repository-owned infrastructure helper.
+      - "{{ playbook_dir }}/../scripts/libvirt-platform.py"
+
+      # Pass the requested lifecycle operation.
+      - "{{ platform_operation }}"
+
+      # Select the libvirt storage pool resource type.
+      - pool
+
+      # Pass the shared resource name and host directory.
+      - "{{ storage_pool_name }}"
+      - "{{ storage_pool_path }}"
+
+  # Capture the helper's result for change reporting.
+  register: storage_result
+
+  # Only report a change if the helper made a modification.
+  changed_when: "'CHANGED' in storage_result.stdout_lines"
+
+# Enforce directory permissions after validating the storage pool.
+- name: Configure storage directory permissions
+  ansible.builtin.file:
+
+    # Manage only the dedicated platform storage directory.
+    path: "{{ storage_pool_path }}"
+
+    # Require the path to be a directory.
+    state: directory
+
+    # Retain privileged ownership of the storage directory.
+    owner: root
+    group: root
+
+    # Permit QEMU to traverse the directory without granting
+    # directory listing or writing permissions to other users.
+    mode: "0711"
+
+  # Only modify permissions during explicit configuration.
+  when: platform_operation == "ensure"
+
+# Retrieve actual storage directory metadata.
+- name: Inspect storage directory permissions
+  ansible.builtin.stat:
+    path: "{{ storage_pool_path }}"
+    follow: false
+  register: storage_directory
+
+# Verify that the actual directory meets our permission contract.
+- name: Verify storage directory permissions
+  ansible.builtin.assert:
+    that:
+      - storage_directory.stat.exists
+      - storage_directory.stat.isdir
+      - storage_directory.stat.uid == 0
+      - storage_directory.stat.gid == 0
+      - storage_directory.stat.mode == "0711"
+
+    fail_msg: >-
+      Storage directory does not meet platform permission
+      requirements. Run make hypervisor-init.

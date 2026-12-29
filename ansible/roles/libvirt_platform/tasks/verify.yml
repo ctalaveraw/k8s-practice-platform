@@ -1,0 +1,26 @@
+---
+# Inspect the host's KVM device.
+- name: Inspect KVM device
+  ansible.builtin.stat:
+    path: /dev/kvm
+  register: kvm_device
+
+# Reject hosts without the expected KVM character device.
+- name: Verify KVM availability
+  ansible.builtin.assert:
+    that:
+      - kvm_device.stat.exists
+      - kvm_device.stat.ischr | default(false)
+    fail_msg: KVM device is missing or invalid.
+
+# Verify storage without making changes.
+- name: Verify platform storage
+  ansible.builtin.import_tasks: storage.yml
+  vars:
+    platform_operation: verify
+
+# Verify networking without making changes.
+- name: Verify platform networking
+  ansible.builtin.import_tasks: network.yml
+  vars:
+    platform_operation: verify

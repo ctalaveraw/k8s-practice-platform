@@ -1,0 +1,24 @@
+---
+# Ensure or verify the named virtual network.
+- name: "{{ platform_operation }} platform networking"
+  ansible.builtin.command:
+    argv:
+      # Invoke the repository-owned infrastructure helper.
+      - /usr/bin/python3
+      - "{{ playbook_dir }}/../scripts/libvirt-platform.py"
+
+      # Pass the requested operation and resource type.
+      - "{{ platform_operation }}"
+      - net
+
+      # Pass the shared network name.
+      - "{{ network_name }}"
+
+    # Render the native XML definition and pass it to the helper.
+    stdin: "{{ lookup('ansible.builtin.template', 'network.xml.j2') }}"
+
+  # Capture the helper's result.
+  register: network_result
+
+  # Report only actual infrastructure changes.
+  changed_when: "'CHANGED' in network_result.stdout_lines"

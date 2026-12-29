@@ -1,0 +1,23 @@
+<!-- Define the persistent platform virtual network. -->
+<network>
+
+  <!-- Identify the network using the shared platform configuration. -->
+  <name>{{ network_name }}</name>
+
+  <!-- Provide outbound connectivity through the physical host. -->
+  <forward mode="nat"/>
+
+  <!-- Create a dedicated virtual bridge for platform guests. -->
+  <bridge name="{{ network_bridge }}" stp="on" delay="0"/>
+
+  <!-- Define the gateway and IPv4 network. -->
+  <ip address="{{ network_gateway }}" netmask="{{ network_netmask }}">
+
+    <!-- Provide dynamic IP allocation for guest machines. -->
+    <dhcp>
+      <range start="{{ network_dhcp_start }}"
+             end="{{ network_dhcp_end }}"/>
+    </dhcp>
+
+  </ip>
+</network>
