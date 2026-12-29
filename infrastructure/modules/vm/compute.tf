@@ -10,6 +10,16 @@ resource "libvirt_domain" "vm" {
   memory      = var.memory_mib
   memory_unit = "MiB"
 
+  # Enable standard virtual hardware platform features.
+  features = {
+
+    # Enable ACPI for hardware discovery and power management.
+    acpi = true
+
+    # Enable APIC for interrupt routing between virtual devices and CPUs.
+    apic = {}
+  }
+
   # Start the VM on deployment but not on host boot.
   running   = true
   autostart = false
