@@ -1,26 +1,29 @@
-# Provision a virtual machine using our reusable VM module.
+# Provision each lab node using the reusable VM module.
 module "vm" {
 
   # Load the local module containing the VM resources.
   source = "./modules/vm"
 
-  # Define the identity of the guest.
-  name = "k8s-lab-01"
+  # Create one module instance for each declared node.
+  for_each = local.nodes
 
-  # Allocate virtual compute resources.
-  vcpus      = 2
-  memory_mib = 2048
+  # Use the map key as the virtual machine's hostname.
+  name = each.key
 
-  # Set the writable disk capacity in GiB.
-  disk_gib = 20
+  # Allocate the compute resources defined for this node.
+  vcpus      = each.value.vcpus
+  memory_mib = each.value.memory_mib
 
-  # Consume the selected host-provided storage and network resources.
+  # Allocate the writable disk capacity defined for this node.
+  disk_gib = each.value.disk_gib
+
+  # Consume the existing host-provided storage and network resources.
   pool_name    = var.storage_pool_name
   network_name = var.network_name
 
-  # Pass the resolved path of the shared base image.
+  # Reuse the shared Ubuntu base image for every virtual machine.
   base_image_path = libvirt_volume.ubuntu_base.path
 
-  # Pass the operator's authorized SSH public key.
+  # Authorize the operator's project-local SSH public key.
   ssh_public_key = var.ssh_public_key
 }
