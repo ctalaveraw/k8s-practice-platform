@@ -19,3 +19,6 @@ secrets/
 # Virtual machine images
 *.qcow2
 *.raw
+
+# Incus local storage
+/incus/storage-pools/

@@ -1,0 +1,23 @@
+{
+  "k8s-lab-control-01": {
+    "role": "control_plane",
+    "vcpus": 2,
+    "memory_mib": 4096,
+    "disk_gib": 20,
+    "host_offset": 10
+  },
+  "k8s-lab-worker-01": {
+    "role": "worker",
+    "vcpus": 2,
+    "memory_mib": 2048,
+    "disk_gib": 20,
+    "host_offset": 11
+  },
+  "k8s-lab-worker-02": {
+    "role": "worker",
+    "vcpus": 2,
+    "memory_mib": 2048,
+    "disk_gib": 20,
+    "host_offset": 12
+  }
+}

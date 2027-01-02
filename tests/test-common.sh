@@ -68,4 +68,18 @@ esac
 [ -z "$(ls -A "$TMPDIR")" ] ||
     die 'Temporary output was not cleaned up'
 
+# Verify that valid JSON is formatted for operator consumption.
+output=$(printf '%s\n' '{"name":"lab"}' | pretty_json -)
+
+case "$output" in
+    *'"name": "lab"'*) ;;
+    *) die 'JSON formatting failed' ;;
+esac
+
+
+# Verify that invalid JSON is rejected.
+if printf '%s\n' '{invalid}' | pretty_json - >/dev/null 2>&1; then
+    die 'Expected invalid JSON to fail'
+fi
+
 log OK 'Shell helper tests passed'

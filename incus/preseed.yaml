@@ -1,0 +1,75 @@
+---
+# Define persistent storage resources for the Kubernetes lab.
+storage_pools:
+
+  # Create a dedicated pool rather than sharing the default pool.
+  - name: k8s-practice-vm-storage
+
+    # Use directory-backed storage without requiring extra disks.
+    # Let Incus choose its standard storage directory.
+    driver: dir
+
+# Define the managed virtual network used by lab instances.
+networks:
+
+  # Use a dedicated bridge to isolate Incus lab networking
+  # from libvirt and unrelated workloads.
+  - name: virbr-k8s-inc
+
+    # Create a managed Linux bridge.
+    type: bridge
+
+    config:
+
+      # Define the IPv4 subnet and gateway.
+      ipv4.address: "192.168.151.1/24"
+
+      # Permit outbound connectivity through the host.
+      ipv4.nat: "true"
+
+      # Enable DHCP for guest network configuration.
+      ipv4.dhcp: "true"
+
+      # Reserve a separate range for dynamic DHCP assignments.
+      # Lab nodes use deterministic addresses outside this range.
+      ipv4.dhcp.ranges: "192.168.151.100-192.168.151.199"
+
+      # Keep the initial Kubernetes lab IPv4-only.
+      ipv6.address: "none"
+
+      # Disable IPv6 network address translation.
+      ipv6.nat: "false"
+
+# Define reusable instance configuration.
+profiles:
+
+  # Use a dedicated profile instead of modifying the default.
+  - name: k8s-practice-platform
+
+    description: Kubernetes practice platform VM profile
+
+    devices:
+
+      # Attach the guest network interface.
+      eth0:
+
+        # Identify this device as a network interface.
+        type: nic
+
+        # Attach it to the dedicated managed network.
+        network: virbr-k8s-inc
+
+        # Define the requested guest interface name.
+        name: eth0
+
+      # Define the root storage device.
+      root:
+
+        # Identify this device as a disk.
+        type: disk
+
+        # Mount the disk as the guest root filesystem.
+        path: /
+
+        # Allocate storage from the dedicated lab pool.
+        pool: k8s-practice-vm-storage

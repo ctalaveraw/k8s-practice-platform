@@ -21,8 +21,10 @@ help:
 		'lint'      'Run ShellCheck' \
 		'test'      'Run shell helper tests' \
 		'check'     'Run all verification checks' \
+		'hypervisor-preflight'	'Verify existing hypervisor infrastructure' \
 		'hypervisor-init'	'Configure persistent hypervisor infrastructure' \
-		'hypervisor-preflight'	'Verify existing hypervisor infrastructure'
+		'incus-preflight' 'Verify local Incus compatibility' \
+		'incus-init' 'Configure persistent Incus infrastructure'
 
 	@printf '\n'
 
@@ -75,13 +77,6 @@ test:
 .PHONY: check
 check: validate lint test
 
-# Configure persistent hypervisor infrastructure.
-.PHONY: hypervisor-init
-hypervisor-init:
-	@.venv/bin/ansible-playbook -i localhost, \
-		ansible/hypervisor.yml \
-		-e @infrastructure/platform.auto.tfvars.json -K
-
 # Verify existing hypervisor infrastructure without modifying it.
 .PHONY: hypervisor-preflight
 hypervisor-preflight:
@@ -89,3 +84,20 @@ hypervisor-preflight:
 		ansible/hypervisor.yml \
 		-e @infrastructure/platform.auto.tfvars.json \
 		--tags verify
+
+# Configure persistent hypervisor infrastructure.
+.PHONY: hypervisor-init
+hypervisor-init:
+	@.venv/bin/ansible-playbook -i localhost, \
+		ansible/hypervisor.yml \
+		-e @infrastructure/platform.auto.tfvars.json -K
+
+# Verify Incus host compatibility without modifying the system.
+.PHONY: incus-preflight
+incus-preflight:
+	@sh scripts/preflight/check-incus.sh
+
+# Initialize persistent Incus resources after verifying compatibility.
+.PHONY: incus-init
+incus-init: incus-preflight
+	@sh scripts/preflight/init-incus.sh

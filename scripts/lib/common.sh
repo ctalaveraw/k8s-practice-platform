@@ -66,3 +66,16 @@ run() (
         exit "$rc"
     fi
 )
+
+# Format JSON for human-readable operator output.
+# Accept JSON from standard input or an optional input file.
+pretty_json() (
+
+    # Require the existing project-managed Python runtime.
+    [ -x .venv/bin/python ] ||
+        die "Project Python runtime is unavailable. Run make bootstrap."
+
+    # Format JSON using the Python standard library.
+    # Return a nonzero exit status when the input is invalid.
+    .venv/bin/python -m json.tool "$@"
+)
